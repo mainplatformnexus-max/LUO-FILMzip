@@ -77,6 +77,10 @@ const TVChannels = () => {
             <div className="lg:flex-1">
               <div className="aspect-video w-full bg-card rounded-2xl overflow-hidden border border-border shadow-2xl relative">
                 <div ref={artRef} className="w-full h-full" />
+                <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold animate-pulse">
+                  <span className="w-2 h-2 rounded-full bg-white" />
+                  LIVE
+                </div>
                 {!activeChannel && !loading && (
                   <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
                     Select a channel to start watching
@@ -105,8 +109,9 @@ const TVChannels = () => {
                         : "hover:bg-secondary border border-transparent"
                     }`}
                   >
-                    <div className="w-16 h-10 rounded-lg overflow-hidden bg-secondary shrink-0 border border-border">
+                    <div className="w-16 h-10 rounded-lg overflow-hidden bg-secondary shrink-0 border border-border relative">
                       <img src={channel.image} alt={channel.title} className="w-full h-full object-cover" />
+                      <div className="absolute top-0.5 right-0.5 bg-red-600 text-[8px] text-white px-1 rounded-sm font-bold">LIVE</div>
                     </div>
                     <span className={`text-sm font-medium truncate ${activeChannel?.id === channel.id ? "text-primary" : "text-foreground"}`}>
                       {channel.title}

@@ -47,6 +47,15 @@ const PlayPage = () => {
 
   useEffect(() => {
     if (content) {
+      document.title = `${content.title} luo translated free download, luofilm.site`;
+    }
+    return () => {
+      document.title = "Luo Film - Official Streaming";
+    };
+  }, [content]);
+
+  useEffect(() => {
+    if (content) {
       const genre = content.genre?.split(",")[0]?.trim();
       setRelatedContent(
         allContent
@@ -123,6 +132,20 @@ const PlayPage = () => {
             return item.html;
           },
         },
+      ],
+      plugins: [
+        (art: any) => {
+          art.on('video:progress', () => {
+            const buffered = art.video.buffered;
+            if (buffered.length > 0) {
+              const percent = Math.floor((buffered.end(buffered.length - 1) / art.video.duration) * 100);
+              const loadingEl = art.layers.loading;
+              if (loadingEl && !isNaN(percent)) {
+                loadingEl.innerHTML = `Loading ${percent}%`;
+              }
+            }
+          });
+        }
       ],
     });
 
