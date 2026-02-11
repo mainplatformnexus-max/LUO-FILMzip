@@ -51,12 +51,20 @@ const MovieBoxSidebar = ({ isOpen }: MovieBoxSidebarProps) => {
       </nav>
 
       <div className="p-3 mt-4 border-t border-sidebar-border">
-        <p className="text-xs text-muted-foreground px-3 mt-1">
-          support@luofilm.site
+        <p className="text-sm font-bold text-foreground px-3 mb-2">
+          Need support? Contact us on:
         </p>
-        <p className="text-xs text-muted-foreground px-3">
-          0789816447, 0760734679
-        </p>
+        <div className="flex flex-col gap-2 px-3">
+          <p className="text-sm font-semibold text-primary break-all">
+            support@luofilm.site
+          </p>
+          <p className="text-lg font-bold text-foreground">
+            0789816447
+          </p>
+          <p className="text-lg font-bold text-foreground">
+            0760734679
+          </p>
+        </div>
       </div>
     </aside>
   );
